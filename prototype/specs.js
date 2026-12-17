@@ -1,0 +1,7 @@
+const CUR=(param,next,max,extra)=>({style:'cursor',param,next,sizeParam:'limit',max,...extra});
+const SLACK={name:'Slack',host:'slack.com',auth:{in:'header',name:'Authorization',prefix:'Bearer '},waitHeader:'Retry-After',errorBody:{okField:'ok',errorField:'error',authCode:'invalid_auth'},
+users:{path:'/api/users.list',items:'members',id:'id',email:'profile.email',name:'real_name',sample:{id:'U1',team_id:'T1',name:'asha',deleted:false,real_name:'Asha',is_bot:false,is_admin:false,profile:{email:'a@example.com'}},paging:CUR('cursor','response_metadata.next_cursor',999,{end:''})},
+usage:{path:'/api/team.accessLogs',items:'logins',userId:'user_id',time:'date_last',sample:{user_id:'U1',username:'asha',date_first:1422922864,date_last:1422922864,count:1},paging:CUR('cursor','response_metadata.next_cursor',999,{end:''})}};
+const PAGERDUTY={name:'PagerDuty',host:'api.pagerduty.com',auth:{in:'header',name:'Authorization',prefix:'Token token='},waitHeader:'ratelimit-reset',errorBody:null,
+users:{path:'/users',items:'users',id:'id',email:'email',name:'name',sample:{id:'PXPGF42',type:'user',name:'Asha',email:'a@example.com',role:'user'},paging:{style:'offset',param:'offset',sizeParam:'limit',default:25,max:100,more:'more'}},
+usage:{path:'/audit/records',items:'records',userId:'actors.0.id',time:'execution_time',sample:{id:'R1',execution_time:'2020-06-04T15:30:16.272Z',actors:[{id:'PDUSER',summary:'Asha',type:'user_reference'}],action:'create'},paging:CUR('cursor','next_cursor',100)}};
