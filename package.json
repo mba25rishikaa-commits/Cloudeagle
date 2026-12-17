@@ -1,0 +1,6 @@
+{
+  "name": "ai-integration-builder",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
