@@ -17,7 +17,7 @@ let start=0;const raw=P.param?q.get(P.param):null,first=P.firstPage??1;if(st==='
 const loop=CASE==='loop'&&st!=='none';if(loop)start=0;const slice=rows.slice(start,start+size),more=loop||start+size<rows.length,next='c'+(loop?size:start+size);
 let body=S.items?copy(S.envelope||{}):slice;if(S.items)put(body,S.items,slice);if(SPEC.errorBody?.okField)put(body,SPEC.errorBody.okField,true);const headers={};
 const nextUrl=()=>{const u=new URL(url);u.searchParams.set(P.param||'cursor',st==='page'?String((loop?first:Number(raw||first))+1):next);return u.toString()};
-if(st==='cursor'&&P.next)put(body,P.next,more?next:(P.end===''?'':null));if(st==='url'&&P.next)put(body,P.next,more?nextUrl():null);if(st==='link'&&more)headers.link='<'+nextUrl()+'>; rel="next"';
+if(st==='cursor'&&P.next)put(body,P.next,more?next:(P.end===''?'':null));if(st==='url'&&P.next)put(body,P.next,more?nextUrl():null);if(!more&&P.nullParent&&/\./.test(P.next||''))put(body,P.next.replace(/\.[^.]*$/,''),null);if(st==='link'&&more)headers.link='<'+nextUrl()+'>; rel="next"';
 if(P.more)put(body,P.more,more);if(P.total)put(body,P.total,loop?1e6:rows.length);if(P.totalPages)put(body,P.totalPages,loop?1e4:Math.ceil(rows.length/size));return reply(200,body,headers)};
 const clean=p=>p.replace(/\/+$/,'')||'/';
 const api=async(input,init={})=>{calls++;if(calls>1200){broke=broke||'it never stopped calling the API';throw new Error('stopped by the sandbox')}
